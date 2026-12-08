@@ -39,6 +39,9 @@ CHAIN = "CHAIN GPT+ElevenLabs v3+CapCut 9:16."
 
 SERIES = "SERIES same loop, new balance."
 
+# The formula's five parts, in the order they appear in the entry.
+PARTS = (HOOK, CAPS, BEATS, CHAIN, SERIES)
+
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
@@ -47,8 +50,7 @@ MAX_CHARS = 280
 
 def build_entry() -> str:
     """Join the five parts into the single formula text."""
-    parts = [HOOK, CAPS, BEATS, CHAIN, SERIES]
-    return " ".join(part.strip() for part in parts)
+    return " ".join(part.strip() for part in PARTS)
 
 
 def validate_entry(text: str) -> None:
